@@ -1,0 +1,184 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff; /* Plain white page background */
+    padding: 20px;
+  }
+  
+  /* Centering div wrapper with the teal frame around the form */
+  .form-wrapper {
+    width: 650px;
+    max-width: 100%;
+    margin: 30px auto;
+    background-color: #6b8994; /* Teal frame color */
+    padding: 15px; /* Thickness of the teal frame around the form */
+  }
+  
+  .signup-form {
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  
+  /* Header */
+  .form-header {
+    background-color: #eff0f1;
+    border-bottom: 1px solid #cccccc;
+    padding: 20px 35px;
+  }
+  
+  .form-header h1 {
+    font-size: 28px;
+    text-align: center;
+    color: #666666;
+    font-weight: 500;
+  }
+  
+  /* Form Body */
+  .form-body {
+    padding: 25px 35px;
+    color: #666666;
+  }
+  
+  .form-group {
+    margin-bottom: 18px;
+  }
+  
+  .horizontal-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  
+  .horizontal-group .left,
+  .horizontal-group .right {
+    width: 50%;
+  }
+  
+  /* Labels & Inputs */
+  .label-title {
+    display: block;
+    color: #1bba93;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  
+  .form-input {
+    font-size: 15px;
+    width: 100%;
+    height: 36px;
+    padding: 6px 10px;
+    color: #333333;
+    border: 1px solid #d6d6d6;
+    border-radius: 4px;
+    background: #ffffff;
+    outline: none;
+  }
+  
+  .form-input::placeholder {
+    color: #cccccc;
+  }
+  
+  textarea.form-input {
+    height: 95px;
+    padding: 10px;
+    resize: vertical;
+  }
+  
+  /* Radio & Checkbox */
+  .input-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 4px;
+    font-size: 14px;
+    color: #555555;
+  }
+  
+  .input-group label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  
+  /* Income Slider & 20K Badge */
+  .range-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 4px;
+  }
+  
+  .range-container input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+  }
+  
+  #range-label {
+    background-color: #1bba93;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  
+  /* File Input */
+  input[type="file"] {
+    font-size: 14px;
+    color: #555555;
+    padding-top: 4px;
+  }
+  
+  /* Footer & Create Button */
+  .form-footer {
+    background-color: #eff0f1;
+    border-top: 1px solid #cccccc;
+    padding: 15px 35px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .btn {
+    padding: 10px 24px;
+    background-color: #1bba93;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  
+  .btn:hover {
+    background-color: #169c7b;
+  }
+  
+  @media (max-width: 550px) {
+    .form-header,
+    .form-body,
+    .form-footer {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  
+    .horizontal-group {
+      flex-direction: column;
+      gap: 0;
+    }
+  
+    .horizontal-group .left,
+    .horizontal-group .right {
+      width: 100%;
+    }
+  }
+  

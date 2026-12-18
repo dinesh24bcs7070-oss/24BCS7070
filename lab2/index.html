@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    
+    <!-- Google Fonts (Poppins) -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <!-- Font Awesome v4.7.0 Icons -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4f5f7;
+        }
+
+        /* Compact gradient margin around the login card */
+        .gradient-frame {
+            background: linear-gradient(135deg, #27d3db 0%, #a53ef0 50%, #e126ed 100%);
+            padding: 12px;
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            width: 100%;
+            max-width: 400px;
+            margin: 20px;
+        }
+
+        .login-card {
+            background: #ffffff;
+            width: 100%;
+            border-radius: 8px;
+            padding: 45px 35px 35px;
+            text-align: center;
+        }
+
+        .login-card h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333333;
+            margin-bottom: 35px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 22px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: #333333;
+            margin-bottom: 5px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            border-bottom: 1.5px solid #e0e0e0;
+            padding: 8px 0;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-wrapper:focus-within {
+            border-bottom-color: #a53ef0;
+        }
+
+        .input-wrapper i {
+            color: #9e9e9e;
+            font-size: 15px;
+            margin-right: 12px;
+            width: 16px;
+            text-align: center;
+        }
+
+        .input-wrapper input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 13px;
+            color: #333333;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #b0b0b0;
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-top: -12px;
+            margin-bottom: 28px;
+        }
+
+        .forgot-password a {
+            font-size: 11px;
+            color: #666666;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .forgot-password a:hover {
+            color: #a53ef0;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(90deg, #27d3db 0%, #a53ef0 55%, #e126ed 100%);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(165, 62, 240, 0.3);
+            transition: opacity 0.3s ease;
+        }
+
+        .login-btn:hover {
+            opacity: 0.9;
+        }
+
+        .divider-text {
+            font-size: 11px;
+            color: #666666;
+            margin-top: 35px;
+            margin-bottom: 15px;
+        }
+
+        /* Circular image containers matching the order in the reference form */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 85px;
+        }
+
+        .social-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden; /* Crops square/rectangular images into a neat circle */
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .social-circle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+        }
+
+        .social-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Slight zoom on Twitter & Google to hide outer transparent/gray edges */
+        .twitter-img {
+            transform: scale(1.18);
+        }
+
+        .google-img {
+            object-fit: contain !important;
+            background-color: #f1f1f1;
+            padding: 6px;
+        }
+
+        .bottom-section p {
+            font-size: 11px;
+            color: #666666;
+            margin-bottom: 10px;
+        }
+
+        .signup-link {
+            font-size: 12px;
+            font-weight: 600;
+            color: #333333;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .signup-link:hover {
+            color: #a53ef0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gradient-frame">
+        <div class="login-card">
+            <h1>Login</h1>
+
+            <form action="#" method="POST">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <div class="input-wrapper">
+                        <i class="fa fa-user-o" aria-hidden="true"></i>
+                        <input type="text" id="username" placeholder="Type your username" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa fa-lock" aria-hidden="true"></i>
+                        <input type="password" id="password" placeholder="Type your password" required>
+                    </div>
+                </div>
+
+                <div class="forgot-password">
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="login-btn">LOGIN</button>
+            </form>
+
+            <p class="divider-text">Or Sign Up Using</p>
+
+            <!-- Your 3 uploaded images inside <a> tags -->
+            <div class="social-icons">
+                <a href="#" class="social-circle" aria-label="Facebook">
+                    <img src="DUiOg0mJTjz.webp" alt="Facebook">
+                </a>
+                <a href="#" class="social-circle" aria-label="Twitter">
+                    <img src="images.jpg" alt="Twitter" class="twitter-img">
+                </a>
+                <a href="#" class="social-circle" aria-label="Google">
+                    <img src="images (1).jpg" alt="Google" class="google-img">
+                </a>
+            </div>
+
+            <div class="bottom-section">
+                <p>Or Sign Up Using</p>
+                <a href="#" class="signup-link">SIGN UP</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
